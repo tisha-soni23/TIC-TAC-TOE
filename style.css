@@ -1,85 +1,86 @@
 *{
     margin: 0px;
     padding: 0px;
+    box-sizing: border-box;
 }
 body{
-    background-color:#a8dcd9;
+    background-color: #a8dcd9;
     text-align: center;
-    color:#60435f;
+    color: #60435f;
     margin-top: 30px;
+    padding: 0 15px;
+}
+h1{
+    font-size: clamp(1.8rem, 6vw, 3rem);
 }
 
-.container
-{
-    height: 70vh;
+.container{
+    min-height: 60vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    
+    padding: 20px 0;
 }
 .game{
     height: 60vmin;
     width: 60vmin;
-
+    max-height: 400px;
+    max-width: 400px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap:1.5vmin;
-   
+    gap: 1.5vmin;
 }
 .box{
     height: 18vmin;
     width: 18vmin;
+    max-height: 120px;
+    max-width: 120px;
     border-radius: 2rem;
     background-color: #fdf7fa;
     border: none;
-    box-shadow: 0 0  2rem rgba(0,0,0,0.2);
-    display: flex; 
+    box-shadow: 0 0 2rem rgba(0,0,0,0.2);
+    display: flex;
     align-items: center;
     justify-content: center;
-    
-    font-size: 5rem;
+    font-size: clamp(2rem, 8vmin, 5rem);
     color: #d67ab1;
-   
 }
 #reset{
     height: 6vmin;
+    min-height: 40px;
     width: 15vmin;
-    margin-top: 7%;
+    min-width: 110px;
+    margin-top: 20px;
     background-color: #fdf7fa;
-    border:none;
-    color:#60435f;
+    border: none;
+    color: #60435f;
     font-weight: 550;
-    font-size: 20px;
+    font-size: clamp(0.9rem, 3vw, 1.25rem);
     border-radius: 0.5rem;
 }
 #newgame{
-
     height: 6vmin;
+    min-height: 40px;
     width: 20vmin;
+    min-width: 140px;
     background-color: #fdf7fa;
-    border:none;
-    color:#60435f;
+    border: none;
+    color: #60435f;
     font-weight: 550;
-    
-    font-size: 20px;
+    font-size: clamp(0.9rem, 3vw, 1.25rem);
     border-radius: 0.5rem;
 }
 img{
-   
     text-align: center;
-
-    height: 150px;
-    width: 150px;
-    
+    height: clamp(80px, 20vmin, 150px);
+    width: clamp(80px, 20vmin, 150px);
 }
 .msg-container{
-    
-    margin-top: 300px;
-    margin-bottom: 1000px;
-    
-
+    margin-top: clamp(40px, 20vh, 300px);
+    margin-bottom: 20px;
+    padding: 0 10px;
 }
 .text{
     display: flex;
@@ -90,10 +91,9 @@ img{
     display: flex;
     align-items: center;
     justify-content: center;
-
 }
 .btn{
-    
+    font-size: clamp(1.5rem, 5vw, 3rem);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -101,12 +101,20 @@ img{
     margin-right: 9px;
 }
 #msg{
-    color: #d67ab1; 
-    font-size:30px ;
+    color: #d67ab1;
+    font-size: clamp(1.1rem, 4vw, 1.9rem);
     font-weight: 580;
     margin-bottom: 10px;
-
 }
 .hide{
-    display:none;
+    display: none;
+}
+
+@media (max-width: 350px){
+    .game{
+        gap: 1vmin;
+    }
+    .box{
+        border-radius: 1.2rem;
+    }
 }

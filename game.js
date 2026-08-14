@@ -1,71 +1,87 @@
-let btn=document.querySelectorAll(".box");
-let rebtn=document.querySelector("#reset");
-let msgBox=document.querySelector(".msg-container");
-let newbtn=document.querySelector("#newgame");
-let msg=document.querySelector("#msg");
-let turn0=true;
-
-const winpatterns=[
+let btns=document.querySelectorAll('.box');
+let resetbtn=document.querySelector('#reset');
+let newgame=document.querySelector('#newgame');
+let msgbox=document.querySelector('.msg-container');
+let msgtext=document.querySelector('#msg');
+let h1=document.querySelector('h1');
+let start=true;
+let winnerpatterns=[
     [0,1,2],
-    [0,3,6],
-    [0,4,8],
-    [1,4,7],
-    [2,5,8],
-    [2,4,6],
     [3,4,5],
     [6,7,8],
-];
-btn.forEach((box)=>{
-    box.addEventListener("click",()=>{
-        console.log("box clicked");
-        if(turn0){
-            box.innerText="X";
-            turn0=false;
-        }
-        else{
-            box.innerText="O";
-            turn0=true;
-        }
-        box.disabled=true;
-        checkwinner();
-    });
-    
+    [0,3,6],
+    [1,4,7],
+    [2,5,8],
+    [0,4,8],
+    [2,4,6]
+]
+btns.forEach(btn=> {
+    btn.addEventListener('click',function(){
+     if(start){
+        btn.innerText='X';
+        btn.style.color="#538f8c";
+        start=false;
+     }
+     else{
+        btn.innerText='O';
+         btn.style.color="#60435f";
+        start=true;
+     }
+     console.log(start);
+     btn.disabled=true;
+     winner();
+
+  })
+ 
+
 });
-const checkwinner=()=>{
-    for(let pattern of winpatterns){
-        let pos1=btn[pattern[0]].innerText;
-        let pos2=btn[pattern[1]].innerText;
-        let pos3=btn[pattern[2]].innerText;
-        if(pos1!=""&& pos2!=""&&pos3!=""){
-            if(pos1===pos2 && pos2===pos3){
-                console.log("winner",pos1);
-                showwinner(pos1);
-            }
+
+function winner(){
+for(let pattern of winnerpatterns){
+    let pos1=btns[pattern[0]].innerText;
+    let pos2=btns[pattern[1]].innerText;
+    let pos3=btns[pattern[2]].innerText;
+    if(pos1!=''&&pos2!=''&&pos3!=''){
+        if(pos1===pos2&&pos2===pos3){
+            console.log("winner",pos1);
+            msgprint(pos1);
         }
-       
+       else{
+        let filledboxes = [...btns].filter(btn => btn.innerText !== "").length;
+         if (filledboxes === 9) {       
+         h1.innerText='oops! TIE';
+         msgbox.classList.add("hide");
+
+       }
+    }
 
     }
 }
-const showwinner=(winner)=>{
-    msg.innerText=`Congratulations!!..The Winner is ${winner}`;
-    msgBox.classList.remove("hide");
-    disablebtn();
-};
-const disablebtn=()=>{
-    for (let box of btn){
-        box.disabled=true;
+}
+
+function msgprint(pos1) {
+  
+  msgbox.classList.remove("hide");
+  msgtext.innerText=`The winner is ${pos1}`;
+  if(pos1=='X'){
+        start=true;
     }
-};
-const enablebtn=()=>{
-    for (let box of btn){
-        box.disabled=false;
-        box.innerText="";
+    else{
+         start=false;
     }
-};
-const rebtngame=()=>{
-    turn0=true;
-    enablebtn();
-    msgBox.classList.add("hide");
-};
-rebtn.addEventListener("click",rebtngame);
-newbtn.addEventListener("click",rebtngame);
+   
+
+}
+function reset(){
+  
+    msgbox.classList.add("hide");
+    h1.innerText="Tic Tac Toe"
+    btns.forEach(btn => {
+        btn.innerText="";
+        btn.disabled=false;
+    });  
+    
+
+}
+resetbtn.addEventListener('click',reset);
+newgame.addEventListener('click',reset); 
